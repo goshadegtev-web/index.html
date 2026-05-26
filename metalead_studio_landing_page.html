@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MetaLead Studio — Реклама Facebook & Instagram</title>
+  <meta name="description" content="Настройка рекламы Facebook и Instagram под ключ для малого и среднего бизнеса. Стратегия, запуск, тестирование и оптимизация рекламных кампаний." />
+  <style>
+    :root {
+      --bg: #070707;
+      --bg-soft: #101010;
+      --card: #151515;
+      --gold: #d4af37;
+      --gold-soft: #f4d675;
+      --text: #f5f1e8;
+      --muted: #b8b0a2;
+      --line: rgba(212, 175, 55, 0.22);
+      --danger: #ffdd8a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Inter, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(212, 175, 55, 0.16), transparent 28%),
+        radial-gradient(circle at 85% 20%, rgba(244, 214, 117, 0.08), transparent 24%),
+        linear-gradient(180deg, #050505 0%, #0c0c0c 45%, #050505 100%);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1160px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(7, 7, 7, 0.82);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      font-size: 18px;
+    }
+
+    .logo-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), #7e6418);
+      display: grid;
+      place-items: center;
+      color: #050505;
+      font-weight: 900;
+      box-shadow: 0 0 35px rgba(212, 175, 55, 0.28);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold-soft);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 22px;
+      border-radius: 999px;
+      font-weight: 800;
+      transition: 0.25s ease;
+      cursor: pointer;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold-soft), var(--gold));
+      color: #080808;
+      box-shadow: 0 14px 38px rgba(212, 175, 55, 0.23);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 50px rgba(212, 175, 55, 0.32);
+    }
+
+    .btn-secondary {
+      border-color: var(--line);
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .btn-secondary:hover {
+      border-color: rgba(244, 214, 117, 0.55);
+      color: var(--gold-soft);
+    }
+
+    .hero {
+      padding: 96px 0 70px;
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 54px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--gold-soft);
+      border: 1px solid var(--line);
+      background: rgba(212, 175, 55, 0.07);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-size: clamp(42px, 6vw, 76px);
+      line-height: 0.98;
+      letter-spacing: -2.6px;
+      margin-bottom: 24px;
+    }
+
+    .gold-text {
+      background: linear-gradient(135deg, #fff0ad, var(--gold), #8f6f16);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 19px;
+      max-width: 650px;
+      margin-bottom: 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+
+    .proof {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      max-width: 680px;
+    }
+
+    .proof-card {
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.035);
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    .proof-card strong {
+      display: block;
+      color: var(--gold-soft);
+      font-size: 20px;
+      margin-bottom: 4px;
+    }
+
+    .proof-card span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .hero-panel {
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(180deg, rgba(212, 175, 55, 0.12), rgba(255, 255, 255, 0.03)),
+        var(--card);
+      border-radius: 34px;
+      padding: 28px;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.55);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-panel::before {
+      content: "";
+      position: absolute;
+      inset: -80px -120px auto auto;
+      width: 240px;
+      height: 240px;
+      background: rgba(244, 214, 117, 0.18);
+      border-radius: 50%;
+      filter: blur(30px);
+    }
+
+    .panel-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 26px;
+      position: relative;
+    }
+
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      background: var(--gold-soft);
+      border-radius: 50%;
+      box-shadow: 0 0 18px rgba(244, 214, 117, 0.9);
+    }
+
+    .metric {
+      padding: 22px;
+      border-radius: 24px;
+      background: rgba(0,0,0,0.32);
+      border: 1px solid rgba(255,255,255,0.08);
+      margin-bottom: 16px;
+      position: relative;
+    }
+
+    .metric small {
+      color: var(--muted);
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .metric b {
+      font-size: 34px;
+      color: var(--text);
+    }
+
+    .bar {
+      margin-top: 14px;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      overflow: hidden;
+    }
+
+    .bar span {
+      display: block;
+      height: 100%;
+      width: 78%;
+      background: linear-gradient(90deg, var(--gold), var(--gold-soft));
+      border-radius: 999px;
+    }
+
+    section {
+      padding: 78px 0;
+    }
+
+    .section-title {
+      max-width: 760px;
+      margin-bottom: 38px;
+    }
+
+    .eyebrow {
+      color: var(--gold-soft);
+      text-transform: uppercase;
+      letter-spacing: 2.4px;
+      font-size: 12px;
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: clamp(32px, 4vw, 52px);
+      line-height: 1.05;
+      letter-spacing: -1.5px;
+      margin-bottom: 16px;
+    }
+
+    .section-title p {
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.015));
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      padding: 26px;
+      min-height: 230px;
+    }
+
+    .card .icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      color: var(--gold-soft);
+      font-weight: 900;
+      margin-bottom: 18px;
+    }
+
+    .card h3 {
+      font-size: 21px;
+      margin-bottom: 12px;
+    }
+
+    .card p, .card li {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .card ul {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .card li::before {
+      content: "✓";
+      color: var(--gold-soft);
+      margin-right: 8px;
+    }
+
+    .process {
+      display: grid;
+      gap: 14px;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 20px;
+      align-items: start;
+      padding: 24px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.03);
+      border-radius: 24px;
+    }
+
+    .step-number {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--gold-soft), var(--gold));
+      color: #050505;
+      font-weight: 900;
+    }
+
+    .step h3 {
+      margin-bottom: 6px;
+      font-size: 22px;
+    }
+
+    .step p {
+      color: var(--muted);
+    }
+
+    .pricing {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .price-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      padding: 28px;
+      position: relative;
+    }
+
+    .price-card.featured {
+      transform: translateY(-12px);
+      border-color: rgba(244, 214, 117, 0.65);
+      box-shadow: 0 24px 70px rgba(212, 175, 55, 0.12);
+    }
+
+    .tag {
+      display: inline-flex;
+      color: #050505;
+      background: linear-gradient(135deg, var(--gold-soft), var(--gold));
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 900;
+      margin-bottom: 18px;
+    }
+
+    .price-card h3 {
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+
+    .price {
+      font-size: 36px;
+      color: var(--gold-soft);
+      font-weight: 900;
+      margin: 16px 0;
+    }
+
+    .price-card p, .price-card li {
+      color: var(--muted);
+    }
+
+    .price-card ul {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin: 22px 0 26px;
+    }
+
+    .price-card li::before {
+      content: "✓";
+      color: var(--gold-soft);
+      margin-right: 8px;
+    }
+
+    .cta {
+      border: 1px solid var(--line);
+      background:
+        radial-gradient(circle at 20% 0%, rgba(244, 214, 117, 0.18), transparent 25%),
+        linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+      border-radius: 34px;
+      padding: 44px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .cta p {
+      color: var(--muted);
+      font-size: 18px;
+      margin-top: 12px;
+    }
+
+    .contact-box {
+      background: rgba(0,0,0,0.32);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 26px;
+      padding: 24px;
+    }
+
+    .contact-box label {
+      color: var(--muted);
+      font-size: 13px;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .contact-box input, .contact-box textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      outline: none;
+      font-family: inherit;
+    }
+
+    .contact-box input:focus, .contact-box textarea:focus {
+      border-color: rgba(244, 214, 117, 0.65);
+    }
+
+    footer {
+      padding: 30px 0;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid, .cta {
+        grid-template-columns: 1fr;
+      }
+
+      .cards, .pricing {
+        grid-template-columns: 1fr;
+      }
+
+      .price-card.featured {
+        transform: none;
+      }
+
+      .proof {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .container {
+        width: min(100% - 24px, 1160px);
+      }
+
+      .hero {
+        padding: 58px 0 44px;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .step {
+        grid-template-columns: 1fr;
+      }
+
+      .cta {
+        padding: 26px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#top" class="logo" aria-label="MetaLead Studio">
+        <span class="logo-mark">M</span>
+        <span>MetaLead Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Главная навигация">
+        <a href="#services">Услуги</a>
+        <a href="#process">Процесс</a>
+        <a href="#pricing">Пакеты</a>
+        <a href="#contact">Контакт</a>
+      </nav>
+      <a class="btn btn-primary" href="https://t.me/gosha890" target="_blank" rel="noopener">Получить разбор</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge">Facebook & Instagram Ads для бизнеса</div>
+          <h1>Реклама, которая приводит <span class="gold-text">заявки</span>, а не просто клики</h1>
+          <p>Настраиваем рекламные кампании в Facebook и Instagram под ключ: стратегия, креативы, запуск, тестирование и оптимизация под реальные обращения клиентов.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://t.me/gosha890" target="_blank" rel="noopener">Получить бесплатный разбор</a>
+            <a class="btn btn-secondary" href="#services">Посмотреть услуги</a>
+          </div>
+          <div class="proof">
+            <div class="proof-card">
+              <strong>Meta Ads</strong>
+              <span>Facebook, Instagram, Ads Manager</span>
+            </div>
+            <div class="proof-card">
+              <strong>Лиды</strong>
+              <span>Фокус на заявках и продажах</span>
+            </div>
+            <div class="proof-card">
+              <strong>Тесты</strong>
+              <span>Креативы, аудитории, офферы</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-panel" aria-label="Панель рекламной аналитики">
+          <div class="panel-top">
+            <div class="status"><span class="dot"></span> Campaign dashboard</div>
+            <div style="color: var(--gold-soft); font-weight: 900;">LIVE</div>
+          </div>
+          <div class="metric">
+            <small>Цель кампании</small>
+            <b>Заявки</b>
+            <div class="bar"><span></span></div>
+          </div>
+          <div class="metric">
+            <small>Что оптимизируем</small>
+            <b>Цена лида</b>
+            <div class="bar"><span style="width: 64%;"></span></div>
+          </div>
+          <div class="metric">
+            <small>Основной принцип</small>
+            <b>Тест → Анализ → Масштаб</b>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-title">
+          <div class="eyebrow">Что входит</div>
+          <h2>Не просто запуск рекламы. Полная система привлечения клиентов.</h2>
+          <p>Сайт, Instagram или оффер без нормальной рекламной логики сливают бюджет. Поэтому работа начинается не с кнопки “Запустить”, а с анализа.</p>
+        </div>
+
+        <div class="cards">
+          <article class="card">
+            <div class="icon">01</div>
+            <h3>Стратегия и аудит</h3>
+            <p>Разбираем нишу, целевую аудиторию, конкурентов, оффер и слабые места перед запуском рекламы.</p>
+            <ul>
+              <li>Анализ продукта</li>
+              <li>Портрет аудитории</li>
+              <li>Рекламная гипотеза</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="icon">02</div>
+            <h3>Настройка кампаний</h3>
+            <p>Создаём структуру кампаний в Meta Ads Manager под заявки, сообщения, продажи или трафик на сайт.</p>
+            <ul>
+              <li>Facebook Ads Manager</li>
+              <li>Instagram placements</li>
+              <li>Пиксель и события</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="icon">03</div>
+            <h3>Креативы и тесты</h3>
+            <p>Запускаем несколько связок, чтобы не гадать, а найти то, что реально даёт результат.</p>
+            <ul>
+              <li>Тест офферов</li>
+              <li>Тест аудиторий</li>
+              <li>Тест визуалов</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="container">
+        <div class="section-title">
+          <div class="eyebrow">Процесс</div>
+          <h2>Как мы запускаем рекламу без хаоса</h2>
+          <p>Главная ошибка — залить бюджет в одну кампанию и ждать чуда. Рабочий подход: гипотезы, тесты, цифры, оптимизация.</p>
+        </div>
+
+        <div class="process">
+          <div class="step">
+            <div class="step-number">1</div>
+            <div>
+              <h3>Бесплатный разбор</h3>
+              <p>Смотрим вашу нишу, продукт, текущий Instagram/сайт и понимаем, есть ли смысл запускать рекламу сейчас.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-number">2</div>
+            <div>
+              <h3>Подготовка связок</h3>
+              <p>Формируем офферы, аудитории, креативы, рекламные сообщения и структуру кампаний.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-number">3</div>
+            <div>
+              <h3>Запуск и тестирование</h3>
+              <p>Запускаем несколько вариантов и смотрим на реальные данные: CTR, цену клика, стоимость заявки, качество лидов.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-number">4</div>
+            <div>
+              <h3>Оптимизация и масштабирование</h3>
+              <p>Отключаем слабые связки, усиливаем рабочие и постепенно увеличиваем бюджет там, где есть экономика.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="container">
+        <div class="section-title">
+          <div class="eyebrow">Пакеты</div>
+          <h2>Выберите уровень запуска</h2>
+          <p>Цены можно изменить под твой рынок. Сейчас это структура, которая выглядит профессионально и не обесценивает услугу.</p>
+        </div>
+
+        <div class="pricing">
+          <article class="price-card">
+            <h3>Start</h3>
+            <p>Для первого теста рекламы.</p>
+            <div class="price">от $150</div>
+            <ul>
+              <li>Аудит ниши</li>
+              <li>1 рекламная кампания</li>
+              <li>2–3 креатива</li>
+              <li>Базовая настройка</li>
+              <li>Отчёт по результатам</li>
+            </ul>
+            <a class="btn btn-secondary" href="https://t.me/gosha890" target="_blank" rel="noopener">Выбрать Start</a>
+          </article>
+
+          <article class="price-card featured">
+            <div class="tag">Рекомендуем</div>
+            <h3>Business</h3>
+            <p>Для бизнеса, которому нужны заявки.</p>
+            <div class="price">от $300</div>
+            <ul>
+              <li>Стратегия запуска</li>
+              <li>2–3 кампании</li>
+              <li>5–8 креативов</li>
+              <li>Тест аудиторий</li>
+              <li>Оптимизация 14 дней</li>
+            </ul>
+            <a class="btn btn-primary" href="https://t.me/gosha890" target="_blank" rel="noopener">Выбрать Business</a>
+          </article>
+
+          <article class="price-card">
+            <h3>Full Setup</h3>
+            <p>Для полноценного запуска под ключ.</p>
+            <div class="price">от $500</div>
+            <ul>
+              <li>Полная рекламная стратегия</li>
+              <li>Креативы и тексты</li>
+              <li>Pixel / события</li>
+              <li>Ретаргетинг</li>
+              <li>Оптимизация 30 дней</li>
+            </ul>
+            <a class="btn btn-secondary" href="https://t.me/gosha890" target="_blank" rel="noopener">Выбрать Full Setup</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="cta">
+          <div>
+            <div class="eyebrow">Начать</div>
+            <h2>Получите бесплатный разбор вашей рекламы</h2>
+            <p>Оставьте заявку — разберём нишу, рекламный потенциал и скажем честно, что стоит запускать, а что сначала нужно доработать.</p>
+          </div>
+          <div class="contact-box">
+            <label>Основной контакт</label>
+            <p style="color: var(--muted); margin-bottom: 18px;">Напишите в Telegram — разберём вашу нишу, рекламный бюджет и покажем, с чего лучше начинать запуск.</p>
+            <a class="btn btn-primary" href="https://t.me/gosha890" target="_blank" rel="noopener" style="width:100%;">Написать в Telegram</a>
+            <p style="color: var(--muted); font-size: 13px; margin-top: 14px; text-align:center;">Telegram: @gosha890<br>Email: <a href="mailto:georgiy7707@proton.me" style="color: var(--gold-soft);">georgiy7707@proton.me</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div>© 2026 MetaLead Studio. Facebook & Instagram Ads.</div>
+      <div><a href="mailto:georgiy7707@proton.me" style="color: var(--gold-soft);">georgiy7707@proton.me</a></div>
+      <div>Без пустых обещаний. Только тесты, цифры и оптимизация.</div>
+    </div>
+  </footer>
+</body>
+</html>
